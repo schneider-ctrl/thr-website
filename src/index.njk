@@ -9,7 +9,7 @@ permalink: /
   <div class="container">
     <div class="hero__panel">
       <div class="hero__green">
-        <h1>{{ home.hero.heading | nl2br | safe }}</h1>
+        <h1>{{ home.hero.heading | nl2br | mark | safe }}</h1>
       </div>
       <div class="hero__white">
         <p class="h4">{{ home.hero.box_text | nl2br | safe }}</p>
@@ -35,13 +35,20 @@ permalink: /
 <!-- LÖSUNGEN -->
 <section class="section loesungen">
   <div class="container">
-    <h2 class="h1">{{ home.loesungen.heading | nl2br | safe }}</h2>
+    <h2 class="h1">{{ home.loesungen.heading | nl2br | mark | safe }}</h2>
     <p class="lead loesungen__text">{{ home.loesungen.text }}</p>
-    <div class="stats">
-      {% for stat in home.loesungen.stats %}
-        <span class="mono-label">{{ stat.label }}</span>
-      {% endfor %}
-    </div>
+  </div>
+</section>
+
+<!-- KENNZAHLEN-BAND -->
+<section class="band" aria-label="Zahlen auf einen Blick">
+  <div class="container band__grid">
+    {% for stat in home.loesungen.stats %}
+      <div class="band__item">
+        <span class="band__value" data-count>{{ stat.value }}</span>
+        <span class="band__label">{{ stat.label }}</span>
+      </div>
+    {% endfor %}
   </div>
 </section>
 
@@ -82,6 +89,8 @@ permalink: /
   </div>
 </section>
 
+<div class="container"><div class="divider" aria-hidden="true"><span></span><span></span><span></span></div></div>
+
 <!-- JOBS -->
 <section class="section jobs" id="jobs">
   <div class="container">
@@ -105,7 +114,7 @@ permalink: /
     </button>
     <div class="slider__track">
       {% for item in home.jobs.gallery %}
-        {% img item.image, item.alt, "(max-width: 900px) 80vw, 465px", "data-slide" %}
+        {% img item.image, item.alt, "(max-width: 900px) 80vw, 520px", "data-slide" %}
       {% endfor %}
     </div>
     <button type="button" class="slider__btn slider__btn--next" aria-label="Nächstes Bild">
@@ -113,6 +122,8 @@ permalink: /
     </button>
   </div>
 </section>
+
+<div class="container"><div class="divider" aria-hidden="true"><span></span><span></span><span></span></div></div>
 
 <!-- KONTAKT -->
 <section class="section kontakt" id="kontakt">
