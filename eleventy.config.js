@@ -6,6 +6,11 @@ module.exports = function (eleventyConfig) {
     String(str ?? "").replace(/\r?\n/g, "<br>")
   );
 
+  // Textmarker: *Wort* im CMS wird gelb hinterlegt
+  eleventyConfig.addFilter("mark", (str) =>
+    String(str ?? "").replace(/\*([^*\n]+)\*/g, '<span class="mark">$1</span>')
+  );
+
   // Responsive Bilder: erzeugt beim Build automatisch WebP + mehrere Größen
   // aus jedem Bild – auch aus späteren CMS-Uploads.
   eleventyConfig.addNunjucksAsyncShortcode("img", async (src, alt, sizes, flagAttr) => {
@@ -15,7 +20,7 @@ module.exports = function (eleventyConfig) {
       outputDir: "_site/assets/optimized/",
       urlPath: "/assets/optimized/",
       filenameFormat: (id, s, width, format) =>
-        `${s.split("/").pop().replace(/\.[^.]+$/, "")}-${width}.${format}`,
+        s.split("/").pop().replace(/\.[^.]+$/, "") + "-" + width + "." + format,
     });
     const attrs = {
       alt,
