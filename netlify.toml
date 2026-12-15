@@ -10,6 +10,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000"
 
 # Bilder, CSS und JS: Browser fragt kurz nach, ob es etwas Neues gibt.
 # Dadurch sind Änderungen aus dem CMS sofort sichtbar (ETag spart Traffic).
