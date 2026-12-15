@@ -27,7 +27,7 @@ collections:
         file: "src/_data/home/hero.json"
         fields:
           - { label: "Überschrift", name: "heading", widget: "text", hint: "Enter = fester Zeilenumbruch · *Wort* = gelb hervorgehoben" }
-          - { label: "Text in der weißen Box", name: "box_text", widget: "text" }
+          - { label: "Claim unter der Überschrift", name: "box_text", widget: "text", hint: "Kurze Werbebotschaft, Enter = fester Zeilenumbruch" }
           - { label: "Button-Beschriftung", name: "cta_label", widget: "string" }
           - { label: "Button-Ziel", name: "cta_anchor", widget: "select", options: ["#start", "#ueber-uns", "#kompetenzen", "#jobs", "#kontakt", "/bewerbung/"] }
           - { label: "Hintergrundbild", name: "image", widget: "image" }
