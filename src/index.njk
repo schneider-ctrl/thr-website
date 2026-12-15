@@ -40,18 +40,6 @@ permalink: /
   </div>
 </section>
 
-<!-- KENNZAHLEN-BAND -->
-<section class="band" aria-label="Zahlen auf einen Blick">
-  <div class="container band__grid">
-    {% for stat in home.loesungen.stats %}
-      <div class="band__item">
-        <span class="band__value" data-count>{{ stat.value }}</span>
-        <span class="band__label">{{ stat.label }}</span>
-      </div>
-    {% endfor %}
-  </div>
-</section>
-
 <!-- KOMPETENZEN -->
 <section class="section kompetenzen" id="kompetenzen">
   <div class="container kompetenzen__grid">
