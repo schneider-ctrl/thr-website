@@ -4,17 +4,14 @@ permalink: /
 ---
 
 <!-- HERO -->
-<section class="hero" id="start" style="background-image: url('{{ home.hero.image }}');">
+<section class="hero hero--full" id="start" style="background-image: url('{{ home.hero.image }}');">
   <span class="sr-only">{{ home.hero.image_alt }}</span>
+  <div class="hero__scrim" aria-hidden="true"></div>
   <div class="container">
     <div class="hero__panel">
-      <div class="hero__green">
-        <h1>{{ home.hero.heading | nl2br | mark | safe }}</h1>
-      </div>
-      <div class="hero__white">
-        <p class="h4">{{ home.hero.box_text | nl2br | safe }}</p>
-        <a href="{{ home.hero.cta_anchor }}" class="btn btn--yellow">{{ home.hero.cta_label }}</a>
-      </div>
+      <h1>{{ home.hero.heading | nl2br | mark | safe }}</h1>
+      <p class="hero__sub">{{ home.hero.box_text | nl2br | safe }}</p>
+      <a href="{{ home.hero.cta_anchor }}" class="btn btn--yellow btn--big">{{ home.hero.cta_label }}</a>
     </div>
   </div>
 </section>
