@@ -1119,3 +1119,132 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5 {
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn::after, .card, .callbar, .progress { transition: none; }
 }
+/* ==========================================================
+   Feinschliff – Dezember 2026 (Hero, Jobs-Box, Responsive)
+   ========================================================== */
+
+/* 1 · Gelbe Jobs-Box ohne grüne Untermalung */
+.card--yellow::before { content: none; }
+
+/* 2 · Textmarker an die Zeilenhöhe gebunden – keine überlappenden Zeilen */
+.mark {
+  background-color: transparent;
+  background-image: linear-gradient(var(--yellow), var(--yellow));
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 0.95em;
+  padding: 0 0.12em;
+}
+.hero__green h1 { line-height: 1.12; }
+
+/* 3 · Hero: Textkachel folgt dem Seitenraster und rückt näher ans Motiv */
+@media (min-width: 1100px) {
+  .hero .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .hero__panel {
+    width: min(580px, 44vw);
+    margin-bottom: clamp(56px, 8vw, 120px);
+  }
+}
+@media (min-width: 1600px) {
+  .hero__panel { width: min(620px, 38vw); }
+}
+
+/* 4 · Überschriften brechen auf schmalen Screens sauber um */
+h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5 { overflow-wrap: break-word; }
+
+/* 5 · Kein horizontaler Überlauf auf irgendeiner Breite */
+html, body { overflow-x: clip; }
+
+/* 6 · Kennzahlen-Band */
+@media (max-width: 760px) {
+  .band { padding: clamp(32px, 7vw, 48px) 0; }
+  .band__grid { gap: 30px 20px; }
+  .band__item { flex: 1 1 40%; }
+}
+@media (max-width: 430px) {
+  .band__item { flex: 1 1 100%; }
+}
+
+/* 7 · Telefon-Leiste: auf dem Handy volle Breite, Inhalt bleibt frei */
+@media (max-width: 560px) {
+  .callbar {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    justify-content: center;
+    padding: 12px 14px;
+  }
+  body { padding-bottom: 84px; }
+}
+
+/* 8 · Versatz-Rahmen und Trenner auf kleinen Screens feiner */
+@media (max-width: 900px) {
+  .card::before { transform: translate(8px, 8px); }
+  .divider span { height: 8px; }
+}
+@media (max-width: 560px) {
+  .card::before { transform: translate(6px, 6px); }
+  .divider span { height: 6px; }
+  .divider { gap: 10px; }
+}
+
+/* 9 · Tablet-Bereich: Karten bekommen mehr Luft */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .card--green { padding: clamp(28px, 3.4vw, 44px); }
+  .card__body { padding: clamp(20px, 2.6vw, 32px); }
+}
+
+/* 10 · Navigation auf dem Handy: größere Tippflächen */
+@media (max-width: 900px) {
+  .nav__link { padding: 12px 0; }
+  .nav-toggle { width: 44px; height: 44px; }
+}
+
+/* 11 · Hero auf Mobilgeräten: stabile Höhe trotz Browserleiste */
+@media (max-width: 900px) {
+  .hero { min-height: 72svh; }
+  .hero__green { padding: clamp(26px, 6vw, 44px) clamp(20px, 5.5vw, 40px); }
+  .hero__white { padding: clamp(18px, 4vw, 28px) clamp(20px, 5.5vw, 40px); }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero { min-height: 96svh; }
+}
+
+/* 12 · Formular- und Buttonflächen bleiben gut greifbar */
+@media (max-width: 900px) {
+  .btn { min-height: 44px; }
+  /* 16px verhindert, dass iOS beim Tippen ins Feld hineinzoomt */
+  input, textarea, select, .dropdown__toggle { font-size: 16px; }
+}
+
+/* 13 · Sehr große Bildschirme: Hero nicht endlos hoch */
+@media (min-width: 1800px) {
+  .hero { max-height: min(calc(100vh - 100px), 920px); }
+}
+
+/* 14 · Große Überschriften auf schmalen Screens: lieber trennen als umbrechen */
+@media (max-width: 640px) {
+  h1, h2, h3, .h1, .h2, .h3 { hyphens: auto; }
+  .h1, .loesungen h2, .jobs h2, .besuch h2 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); }
+  .hero__green h1 { font-size: clamp(2rem, 9.2vw, 2.9rem); }
+  .h2 { font-size: clamp(1.6rem, 7vw, 2.25rem); }
+  .h3 { font-size: clamp(1.35rem, 6vw, 1.94rem); }
+}
+
+/* 15 · Hero auf Tablet und Handy: Kachel unten, Gesichter bleiben sichtbar */
+@media (max-width: 900px) {
+  .hero {
+    align-items: flex-end;
+    min-height: 78svh;
+    background-position: 50% 24%;
+  }
+  .hero__panel { margin-bottom: clamp(24px, 6vw, 56px); }
+}
+@media (max-width: 640px) {
+  /* Bildausschnitt auf die beiden Mitarbeiter */
+  .hero { background-position: 86% 20%; }
+}
