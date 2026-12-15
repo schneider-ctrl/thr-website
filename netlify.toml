@@ -34,3 +34,10 @@
   for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+# Die Netlify-Adresse leitet dauerhaft auf die echte Domain um,
+# damit es die Seite nicht doppelt im Index gibt.
+[[redirects]]
+  from = "https://thr-website.netlify.app/*"
+  to = "https://thr-rostock.de/:splat"
+  status = 301
+  force = true
