@@ -1280,3 +1280,7 @@ html, body { overflow-x: clip; }
   overflow-wrap: break-word;
   hyphens: auto;
 }
+/* Kontaktformular: kein Versatzrahmen, kein Anheben beim Darüberfahren –
+   es soll sich beim Mausbewegen nichts verändern. */
+.card--form::before { content: none; }
+.card--form:hover { transform: none; }
