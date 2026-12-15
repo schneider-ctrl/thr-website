@@ -1,0 +1,50 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.title }}
+
+> {{ site.description | safe }}
+
+Treppenhausreinigung Rostock GmbH ist ein auf Treppenhaus- und Gebäudereinigung
+spezialisierter Dienstleister aus Rostock (Mecklenburg-Vorpommern), gegründet 2018.
+Zielgruppe sind Hausverwaltungen, Immobilienverwalter, Wohnungsunternehmen und
+Eigentümergemeinschaften.
+
+## Fakten
+
+- Firma: Treppenhausreinigung Rostock GmbH
+- Gegründet: 2018
+- Anschrift: {{ site.address_line1 }}, {{ site.address_line2 }}, Deutschland
+- Telefon: {{ site.phone }}
+- E-Mail: {{ site.email }}
+- Website: {{ site.url }}/
+- Sprache: Deutsch
+{%- for h in site.hours %}
+- Öffnungszeiten {{ h.days | replace(":", "") }} {{ h.time }} Uhr
+{%- endfor %}
+
+## Leistung
+
+- Treppenhausreinigung für Immobilien, wiederkehrend nach einem individuell
+  auf das Objekt zugeschnittenen Reinigungskonzept.
+- Wöchentlich mehr als 400 gereinigte Objekte für über 120 Kundinnen und Kunden,
+  über 2.500 erreichte Miet- und Eigentümerparteien.
+
+## Einsatzgebiet
+
+{% for area in home.besuch.areas %}- {{ area }}
+{% endfor %}
+## Seiten
+
+- [Startseite]({{ site.url }}/): Leistungen, Kompetenzen, Standort, Kontaktformular
+- [Bewerbung]({{ site.url }}/bewerbung/): Online-Bewerbung als Reinigungskraft (m/w/d), ohne Lebenslauf
+- [Impressum]({{ site.url }}/impressum/): Anbieterkennzeichnung nach § 5 TMG
+- [Datenschutzerklärung]({{ site.url }}/datenschutz/): Hinweise zur Datenverarbeitung
+
+## Hinweis
+
+Diese Datei beschreibt die Website in einfacher Sprache, damit Assistenzsysteme
+Angaben zum Unternehmen korrekt wiedergeben können. Maßgeblich sind die Angaben
+auf der Website selbst. Preise werden individuell je Objekt kalkuliert und sind
+hier bewusst nicht angegeben.
