@@ -3,7 +3,7 @@ const Image = require("@11ty/eleventy-img");
 module.exports = function (eleventyConfig) {
   // Zeilenumbrüche aus dem CMS (\n) als <br> ausgeben – für feste Umbrüche wie im Figma-Design
   eleventyConfig.addFilter("nl2br", (str) =>
-    String(str ?? "").replace(/\r?\n/g, "<br>")
+    String(str ?? "").replace(/\r?\n/g, "<br>\n")
   );
 
   // Textmarker: *Wort* im CMS wird gelb hinterlegt
