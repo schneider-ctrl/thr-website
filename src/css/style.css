@@ -1284,3 +1284,9 @@ html, body { overflow-x: clip; }
    es soll sich beim Mausbewegen nichts verändern. */
 .card--form::before { content: none; }
 .card--form:hover { transform: none; }
+/* Versatzrahmen und Anheben beim Darüberfahren gibt es nur noch auf den
+   Bildkarten. Weiße, grüne und gelbe Blöcke bleiben beim Hovern unverändert. */
+.card::before { content: none; }
+.card:hover { transform: none; }
+.card--image::before { content: ""; }
+.card--image:hover { transform: translate(-3px, -3px); }
