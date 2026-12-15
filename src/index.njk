@@ -127,7 +127,7 @@ permalink: /
       <div class="card card--form">
         <span class="mono-label">{{ home.kontakt.form_eyebrow }}</span>
         <h3 class="h4 u-upper">{{ home.kontakt.form_heading | nl2br | safe }}</h3>
-        <form name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <form name="kontakt" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="kontakt">
           <p class="sr-only"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
           <label id="thema-label" for="thema-toggle">Thema</label>
