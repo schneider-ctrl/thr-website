@@ -16,8 +16,8 @@ Dalwitzhofer Weg 5
 Handelsregister: HRA 14538
 Registergericht: Amtsgericht Rostock
 
-**Vertreten durch:**
-Frank Bose, Meik Strohecker
+**Geschäftsführer:**
+Frank Bose, Björn Bose
 
 ## Kontakt
 
